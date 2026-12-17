@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>Relaydeck — Traffic</title>
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="frame header">
+        <div class="brand"><img src="/mark.svg" alt="" />Relaydeck</div>
+        <nav aria-label="Workspace">
+          <button data-view="requests" class="active"><i data-icon="activity"></i>Traffic</button>
+          <button data-view="history"><i data-icon="history"></i>Replay history</button>
+          <button data-action="redaction"><i data-icon="shield-check"></i>Redaction</button>
+        </nav>
+        <div class="header-tools">
+          <button id="listen" data-action="pause" class="listening" title="Pause capture"></button>
+          <span class="divider"></span>
+          <button class="icon" data-action="settings" aria-label="Settings" title="Settings">
+            <i data-icon="settings"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main class="frame">
+      <section class="endpoint" aria-label="Capture endpoint">
+        <canvas id="wave" aria-hidden="true"></canvas>
+        <div class="endpoint-text">
+          <div class="eyebrow"><i data-icon="radio"></i>Capture endpoint</div>
+          <div class="endpoint-url">
+            <span id="url">Connecting…</span
+            ><button
+              class="icon"
+              data-action="endpoint"
+              aria-label="Copy capture URL"
+              title="Copy capture URL"
+            >
+              <i data-icon="copy"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+      <div class="workspace">
+        <section class="panel sidebar" aria-label="Request list">
+          <div class="list-head">
+            <div class="list-title">
+              <h1 id="collection">Requests</h1>
+              <span id="count" class="count">0</span>
+              <button class="icon" data-action="clear" title="Clear list" aria-label="Clear list">
+                <i data-icon="trash-2"></i>
+              </button>
+            </div>
+            <div class="search-row">
+              <label class="search"
+                ><i data-icon="search"></i
+                ><input
+                  type="search"
+                  placeholder="Search requests..."
+                  aria-label="Search requests"
+                  autocomplete="off"
+                  spellcheck="false"
+                /><kbd>/</kbd></label
+              >
+              <button
+                class="icon outlined"
+                id="filter"
+                data-action="filter"
+                title="Filter requests"
+                aria-label="Filter requests"
+              >
+                <i data-icon="sliders-horizontal"></i>
+              </button>
+            </div>
+          </div>
+          <div id="list"></div>
+        </section>
+        <section class="panel inspector" id="detail" aria-label="Request inspector"></section>
+      </div>
+    </main>
+    <div id="popover" popover="auto"></div>
+    <dialog id="modal"></dialog>
+    <div id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
